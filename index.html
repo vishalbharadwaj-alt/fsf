@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Love Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+    <div class="starfield"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="hero glass-card reveal">
+      <p class="hero-subtitle">For The One Who Makes Time Beautiful</p>
+      <h1 id="heroTitle">Our Love Universe</h1>
+      <p id="heroText" class="hero-text">
+        Every second with you becomes a memory worth framing in starlight. This little universe is ours: our moments, our words, our forever.
+      </p>
+      <div class="anniversary-panel">
+        <p class="panel-label">Live Time Together Since 27 March</p>
+        <p id="countdown" class="countdown">Loading...</p>
+        <p id="relationshipDuration" class="duration"></p>
+      </div>
+    </header>
+
+    <nav class="tab-nav glass-card reveal" aria-label="Website sections">
+      <button class="tab-btn active" data-tab="message">Message</button>
+      <button class="tab-btn" data-tab="memories">Memories</button>
+      <button class="tab-btn" data-tab="timeline">Timeline</button>
+      <button class="tab-btn" data-tab="notes">Love Notes</button>
+      <button class="tab-btn" data-tab="settings">Personalize</button>
+    </nav>
+
+    <section id="message" class="tab-panel active reveal">
+      <article class="glass-card content-card depth-card">
+        <h2>My Anniversary Message</h2>
+        <p id="messageText">
+          You are my calm in chaos, my light in uncertainty, and my favorite part of every day. Loving you has been the most beautiful chapter of my life, and I cannot wait to keep writing this story with you.
+        </p>
+        <div class="stats-grid" id="statsGrid"></div>
+      </article>
+    </section>
+
+    <section id="memories" class="tab-panel reveal">
+      <div class="two-col">
+        <article class="glass-card content-card depth-card">
+          <h2>Add A Memory</h2>
+          <form id="memoryForm" class="stacked-form">
+            <label>
+              Moment Title
+              <input type="text" id="memoryTitle" required placeholder="Our first trip together" />
+            </label>
+            <label>
+              Date
+              <input type="date" id="memoryDate" required />
+            </label>
+            <label>
+              Emotion Emoji
+              <input type="text" id="memoryEmoji" maxlength="2" placeholder="💖" required />
+            </label>
+            <label>
+              Memory Note
+              <textarea id="memoryDescription" rows="3" placeholder="What made this day unforgettable?" required></textarea>
+            </label>
+            <label>
+              Photo
+              <input type="file" id="memoryImage" accept="image/*" required />
+            </label>
+            <button type="submit" class="primary-btn">Save Memory</button>
+          </form>
+        </article>
+
+        <article class="glass-card content-card depth-card">
+          <h2>Our Memories Gallery</h2>
+          <div id="memoryList" class="memory-grid"></div>
+          <h3>Photo Collection</h3>
+          <div id="photoCollection" class="photo-collection"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="timeline" class="tab-panel reveal">
+      <div class="two-col">
+        <article class="glass-card content-card depth-card">
+          <h2>Add Timeline Milestone</h2>
+          <form id="timelineForm" class="stacked-form">
+            <label>
+              Milestone
+              <input type="text" id="timelineTitle" required placeholder="First Video Call" />
+            </label>
+            <label>
+              Date
+              <input type="date" id="timelineDate" required />
+            </label>
+            <label>
+              Description
+              <textarea id="timelineDescription" rows="3" required placeholder="How this moment changed us."></textarea>
+            </label>
+            <button type="submit" class="primary-btn">Add Milestone</button>
+          </form>
+        </article>
+
+        <article class="glass-card content-card depth-card">
+          <h2>Our Storyline</h2>
+          <ul id="timelineList" class="timeline-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="notes" class="tab-panel reveal">
+      <div class="two-col">
+        <article class="glass-card content-card depth-card">
+          <h2>Write A Love Note</h2>
+          <form id="noteForm" class="stacked-form">
+            <label>
+              Your Note
+              <textarea id="noteText" rows="4" required placeholder="You are my forever home..."></textarea>
+            </label>
+            <button type="submit" class="primary-btn">Save Note</button>
+          </form>
+        </article>
+
+        <article class="glass-card content-card depth-card">
+          <h2>Saved Love Notes</h2>
+          <div id="noteList" class="note-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="settings" class="tab-panel reveal">
+      <article class="glass-card content-card depth-card">
+        <h2>Personalize Your Universe</h2>
+        <form id="settingsForm" class="stacked-form">
+          <label>
+            Website Title
+            <input type="text" id="siteTitle" placeholder="Our Love Universe" />
+          </label>
+          <label>
+            Anniversary Date
+            <input type="date" id="anniversaryDate" />
+          </label>
+          <label>
+            Main Message
+            <textarea id="mainMessage" rows="4" placeholder="Write your custom message here"></textarea>
+          </label>
+          <button type="submit" class="primary-btn">Save Personalization</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <template id="memoryTemplate">
+    <article class="memory-card depth-card">
+      <img alt="Memory image" class="memory-image" />
+      <div class="memory-meta">
+        <h3 class="memory-title"></h3>
+        <p class="memory-date"></p>
+        <p class="memory-desc"></p>
+      </div>
+      <button class="danger-btn" type="button">Delete</button>
+    </article>
+  </template>
+
+  <template id="timelineTemplate">
+    <li class="timeline-item depth-card">
+      <div>
+        <h3 class="timeline-item-title"></h3>
+        <p class="timeline-item-date"></p>
+        <p class="timeline-item-desc"></p>
+      </div>
+      <button class="danger-btn" type="button">Delete</button>
+    </li>
+  </template>
+
+  <template id="noteTemplate">
+    <article class="note-card depth-card">
+      <p class="note-content"></p>
+      <p class="note-date"></p>
+      <button class="danger-btn" type="button">Delete</button>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
